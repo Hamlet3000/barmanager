@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html>
+   <head>
+   <meta charset="utf-8"/>
+
+      <script type="text/javascript" src="barmanager_db-with_colors.json"></script>
+      <script type="text/javascript">
+
+      // ######################################################################
+      // Function starts when drin selected 
+      function initAll() {
+
+	 console.log(dataX);
+ 
+	 var select = document.getElementById("selectCocktail");
+	 var options = getAllDrinks();
+	 for(var i = 0; i < options.length; i++) {
+	     var opt = options.sort()[i];
+	     var el = document.createElement("option");
+	     el.textContent = opt;
+	     el.value = opt;
+	     select.appendChild(el);
+         }
+      }
+
+      // ######################################################################
+      function selectDrink(drink) {
+         clearCanvas()         
+        
+         var drinkID = getID4DrinkName(drink.value);
+         const listIngredients = getAmountAndIngredients4DrinkID(drinkID)
+         listIngredients.sort().forEach(getLiquidAndAmount);        
+
+         var description = getDescription4DrinkID(drinkID);
+         document.getElementById("Beschreibung").innerHTML = description;
+
+	 function getLiquidAndAmount(item) {
+            var Amount = item.split(":")[0];
+            var Liquid = item.split(":")[1];
+            var Unit = Amount.split(" ")[1];
+            var Amount = Amount.split(" ")[0];
+            if (typeof NextAmount === 'undefined' || NextAmount === null) {
+               globalThis.NextAmount = 0;
+            }
+            draw(Liquid, Unit, Amount, globalThis.NextAmount);
+            globalThis.NextAmount = parseInt(NextAmount)+parseInt(Amount)
+         }
+         drawGlass4DrinkID(drinkID,globalThis.NextAmount);
+      }
+
+      // ######################################################################
+      // Clear Canvas for redraw
+      function clearCanvas() {
+         var canvas = document.getElementById("canvas");
+         var ctx = canvas.getContext("2d");     
+         ctx.clearRect(0, 0, canvas.width, canvas.height);
+         globalThis.NextAmount = 0;
+      }
+
+      // ######################################################################
+      // Draws the Name Ammount and Height of the Liquid 
+      function draw(Liquid, Unit, Amount, NextAmount) {
+         var canvas = document.getElementById("canvas");
+         if (canvas.getContext) {
+            var ctx = canvas.getContext("2d");
+            ctx.font = '12px Calibri';
+            Multiplicator = 10;
+            AmountO = Amount*Multiplicator;
+            //ctx.fillStyle = getColor4Liquid(Liquid);
+            ctx.fillStyle = getColor4Ingredient(Liquid);
+            ctx.fillRect(0, NextAmount*Multiplicator, 250, AmountO);
+            ctx.strokeText(Liquid+" "+Amount+" "+Unit, 260, NextAmount*Multiplicator+10);
+         }
+      }
+
+      // ######################################################################
+      // Draw Glass for Drink
+      function drawGlass4DrinkID(drinkID, NextAmount) {
+         var canvas=document.getElementById("canvas");
+         var ctx=canvas.getContext('2d'); 
+
+         NextAmount = NextAmount*10;
+
+	 var glass = getGlass4DrinkID(drinkID);
+         document.getElementById("Glas").innerHTML = glass;
+         var glass = "glasses/"+glass+".png";
+         var img = new Image();
+         img.src = glass;
+         img.onload = function() {
+            ctx.drawImage(img, 0, 0,240,NextAmount+70);
+         };
+      }
+
+      // ######################################################################
+      function getAllDrinks() {
+	 listDrinks = [];
+	 for (var i = 1; i < dataX.recipes.length; i++) {
+            var Drink = dataX.recipes[i].title;
+	    listDrinks.push(Drink);
+         }
+	 return listDrinks;
+      }
+
+      // ######################################################################
+      function getID4DrinkName(drinkName) {
+	 for (var i = 1; i < dataX.recipes.length; i++) {
+            if (dataX.recipes[i].title == drinkName) {
+               return dataX.recipes[i]._id;
+            }
+         }
+      }
+
+      // ######################################################################
+      function getGlass4DrinkID(drinkID) {
+         glassID = dataX.recipes[drinkID].glass
+         for (var i = 1; i < dataX.glasses.length; i++) {
+            if (dataX.glasses[i]._id == glassID) {
+               return dataX.glasses[i].title;
+            }
+         }
+      }
+
+      // ######################################################################
+      function getDescription4DrinkID(drinkID) {
+         return dataX.recipes[drinkID].description;
+      }
+
+      // ######################################################################
+      function getUnit4unitID(unitID) {
+         for (var i = 0; i < dataX.units.length; i++) {               
+            if (dataX.units[i]._id = unitID) {
+               return dataX.units[i].title;
+            }
+         }
+      }
+
+      // ######################################################################
+      function getIngredient4IngredientID(ingredientID) {
+         for (var i = 2; i < dataX.ingredients.length; i++) {
+            if (dataX.ingredients[i]._id == ingredientID) {
+               return dataX.ingredients[i].title;
+            }
+         }
+      }
+
+      // ######################################################################
+      function getAmountAndIngredients4DrinkID(drinkID) {
+	 var listAmountAndIngredients = [];
+         for (var i = 1; i < dataX.recipesToIngredients.length; i++) {
+            if (dataX.recipesToIngredients[i].id_recipe == drinkID) {
+               ingredientID = dataX.recipesToIngredients[i].id_ingredient;
+               ingredient = getIngredient4IngredientID(ingredientID);
+               amount = dataX.recipesToIngredients[i].amount;
+               unitID = dataX.recipesToIngredients[i].unit;
+               unit = getUnit4unitID(unitID); 
+	       item = amount + " " + unit+":"+ingredient;
+	       listAmountAndIngredients.push(item);
+            }
+         }
+	 return listAmountAndIngredients;
+      }
+
+      // ######################################################################
+      function getColor4Ingredient(ingredient) {
+         for (var i = 2; i < dataX.ingredients.length; i++) {
+            if (dataX.ingredients[i].title == ingredient) {
+               var Color = dataX.ingredients[i].color;     
+            }
+         }
+         if (Color == undefined) {
+            var Color = "rgba(62, 193, 204,0.1)";
+         }
+         return Color
+      }
+
+      </script>
+
+
+   </head>
+   <body onload="initAll()">
+
+      <select id="selectCocktail" onchange="selectDrink(this)"></select>
+
+      <br><br>
+
+      Beschreibung:
+      <p id="Beschreibung"></p>
+      Glas:
+      <p id="Glas"></p>
+      <br><br>
+
+      <canvas id="canvas" width="500" height="500"></canvas>
+
+   </body>
+</html>
