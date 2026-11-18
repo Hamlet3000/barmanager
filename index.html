@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Barmanager – Cocktailverwaltung</title>
+  <link rel="stylesheet" href="./bm/style.css">
+</head>
+
+<body>
+<header>
+  <div class="brand"><div class="brandmark">✦</div><div><h1>Barbuch</h1><small>Deine Cocktailbibliothek</small></div></div>
+  <div class="head-actions"><span class="status" id="saveStatus">Noch keine Daten geladen</span><button class="btn" id="importBtn">Datei laden</button><button class="btn primary" id="exportBtn" disabled>JSON exportieren</button><input id="fileInput" type="file" accept=".json,application/json" hidden></div>
+</header>
+<div class="shell">
+  <aside class="panel inventory" id="inventoryPanel" style="display:none">
+    <div class="panel-title collapsible-header" id="inventoryToggle" role="button" tabindex="0" aria-expanded="true" aria-controls="inventoryContent">
+      <h2>Meine Zutaten</h2>
+      <div class="title-right">
+        <span class="count" id="ownedCount">0 / 0</span>
+        <span class="chevron" aria-hidden="true">▾</span>
+      </div>
+    </div>
+    <div class="collapsible-content" id="inventoryContent">
+      <p class="hint">Hake ab, was du zu Hause hast. Passende Cocktails werden hervorgehoben.</p>
+      <input class="search" id="ingredientSearch" placeholder="Zutat suchen …" aria-label="Zutat suchen">
+      <div class="ingredient-list" id="ingredientList"></div>
+      <form class="add-ing" id="addIngredientForm">
+        <div class="add-ing-row"><input id="newIngredient" placeholder="Neue Zutat …" required maxlength="80"><button class="btn primary" type="submit" aria-label="Zutat hinzufügen">+</button></div>
+        <label style="font-size:12px;display:flex;align-items:center;gap:6px;margin-top:6px;cursor:pointer;"><input type="checkbox" id="newIngredientAlcoholic" style="accent-color:var(--green)"> Zutat ist alkoholisch</label>
+      </form>
+      <div class="notice">Zutaten und Besitzstatus bleiben in deinem Browser, bis du die geänderte JSON-Datei exportierst.</div>
+    </div>
+  </aside>
+  <main class="main">
+    <section class="panel intro"><h2>Was mixen wir heute?</h2><p>Finde deinen nächsten Cocktail – deine vollständig verfügbaren Rezepte springen direkt ins Auge.</p></section>
+    <div id="welcome" class="panel welcome"><div class="glass">🍸</div><h2>Importiere deine Rezeptdatenbank</h2><p>Lade <strong>barmanager_db.json</strong> hoch. Die Anwendung verarbeitet die Datei lokal in deinem Browser und sendet keine Daten an einen Server.</p><button class="btn primary" id="welcomeImport">JSON-Datei auswählen</button></div>
+    <section id="recipeArea" style="display:none">
+      <div class="toolbar">
+        <div class="toolbar-top">
+          <input class="search" id="recipeSearch" placeholder="Suche (Name, Zutat, Kategorie, Glas, Geschmack …)" aria-label="Cocktails durchsuchen">
+          <button class="btn primary" id="newRecipeBtn">＋ Rezept</button>
+        </div>
+        <div class="filters-panel">
+          <button type="button" class="btn filters-toggle" id="filtersToggle" aria-expanded="true" aria-controls="filtersContent">
+            <span>Filter</span>
+            <span class="chevron" aria-hidden="true">▾</span>
+          </button>
+          <div class="filters-content collapsible-content" id="filtersContent">
+            <select id="availabilityFilter" aria-label="Verfügbarkeit filtern"><option value="">Alle Rezepte</option><option value="complete">Alles vorhanden</option><option value="missing">Zutaten fehlen</option></select>
+            <select id="categoryFilter" aria-label="Kategorie filtern"><option value="">Alle Kategorien</option></select>
+            <select id="tasteFilter" aria-label="Grundgeschmack filtern"><option value="">Jeder Geschmack</option><option value="1">Süß / Fruchtig</option><option value="2">Herb / Bitter / Würzig</option><option value="3">Sauer / Stark</option></select>
+            <select id="alcoholFilter" aria-label="Alkoholstärke filtern"><option value="">Jede Stärke</option><option value="-1">Alkoholfrei</option><option value="1">Leicht</option><option value="2">Mittel</option><option value="3">Stark</option></select>
+            <select id="consistencyFilter" aria-label="Konsistenz filtern"><option value="">Jede Konsistenz</option><option value="1">Flüssig</option><option value="2">Cremig / Gefroren</option></select>
+            <select id="ratingFilter" aria-label="Bewertung filtern"><option value="">Jedes Rating</option><option value="4">★ 4+ Sterne</option><option value="3">★ 3+ Sterne</option></select>
+            <button class="btn" id="resetFiltersBtn" type="button" title="Alle Filter zurücksetzen">Filter zurücksetzen</button>
+          </div>
+        </div>
+      </div>
+      <p class="result-line" id="resultLine"></p><div class="grid" id="recipeGrid"></div>
+    </section>
+  </main>
+</div>
+<!-- Detail view modal -->
+<div class="modal-back" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+  <div class="detail-modal">
+    <button class="detail-close-btn" type="button" id="closeDetail" aria-label="Schließen">×</button>
+    <div class="detail-layout">
+      <div class="detail-visual">
+        <div class="detail-glass-wrap" id="detailGlass"></div>
+      </div>
+      <div class="detail-info">
+        <h2 id="detailTitle">Cocktail</h2>
+        <div class="detail-meta" id="detailMeta"></div>
+        <div class="detail-section">
+          <h3>Zutaten</h3>
+          <ul class="detail-ings" id="detailIngredients"></ul>
+        </div>
+        <div class="detail-section" id="detailPrepSection">
+          <h3>Zubereitung</h3>
+          <div id="detailMethod"></div>
+          <div class="detail-prep" id="detailPrep"></div>
+        </div>
+        <div class="detail-actions">
+          <button class="btn" type="button" id="detailCloseBtn">Schließen</button>
+          <button class="btn primary" type="button" id="detailEditBtn">Bearbeiten</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-back" id="recipeModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal">
+  <div class="modal-head"><h2 id="modalTitle">Rezept bearbeiten</h2><button class="close" type="button" id="closeModal" aria-label="Schließen">×</button></div>
+  <form id="recipeForm"><input type="hidden" id="recipeId">
+    <div class="form-grid">
+      <div class="field full"><label for="recipeTitle">Name</label><input id="recipeTitle" required maxlength="120"></div>
+      <div class="field"><label for="recipeCategory">Kategorie</label><select id="recipeCategory"></select></div>
+      <div class="field"><label for="recipeGlass">Glas</label><select id="recipeGlass"></select></div>
+      <div class="field"><label for="recipeRating">Bewertung (Sterne 0-5)</label><input id="recipeRating" type="number" min="0" max="5" step="0.5" value="0"></div>
+      <div class="field"><label for="recipeTaste">Grundgeschmack</label><select id="recipeTaste"><option value="0">Nicht definiert</option><option value="1">Süß / Fruchtig</option><option value="2">Herb / Bitter / Würzig</option><option value="3">Sauer / Stark</option></select></div>
+      <div class="field"><label for="recipeAlcohol">Alkoholstärke</label><select id="recipeAlcohol"><option value="0">Nicht angegeben</option><option value="-1">Alkoholfrei</option><option value="1">Leicht</option><option value="2">Mittel</option><option value="3">Stark</option></select></div>
+      <div class="field"><label for="recipeConsistency">Konsistenz</label><select id="recipeConsistency"><option value="0">Nicht angegeben</option><option value="1">Flüssig</option><option value="2">Cremig / Gefroren</option></select></div>
+      <div class="field full"><label for="recipeDescription">Zubereitung / Notiz</label><textarea id="recipeDescription" maxlength="2000"></textarea></div>
+    </div>
+    <div class="section-label">Zutaten</div><div class="ingredient-rows" id="recipeIngredientRows"></div><button class="btn subtle" type="button" id="addRecipeIngredient" style="margin-top:9px">＋ Zutat ergänzen</button>
+    <div class="modal-actions"><button class="btn danger" type="button" id="deleteRecipeBtn" style="display:none">Rezept löschen</button><div class="modal-actions-right"><button class="btn" type="button" id="cancelModal">Abbrechen</button><button class="btn primary" type="submit">Speichern</button></div></div>
+  </form>
+</div></div>
+
+<script src="./bm/bm.js"></script>
+</body>
+</html>
