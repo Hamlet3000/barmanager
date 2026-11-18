@@ -1041,8 +1041,8 @@
       "_id": "94",
       "title": "Kirschsaft",
       "alcoholic": "0",
-      "available": "0",
-      "modified": "0",
+      "available": "1",
+      "modified": "1794986388596",
       "creator": "bmSystem",
       "created": "0",
       "deleted": "0"
@@ -2546,16 +2546,6 @@
       "modified": "0",
       "creator": "bmUser_en_unitsystem_metric",
       "created": "1612204839211",
-      "deleted": "0"
-    },
-    {
-      "_id": "6011",
-      "title": "Bier (Mexikanisch)",
-      "alcoholic": "1",
-      "available": "1",
-      "modified": "1794932764210",
-      "creator": "bmUser",
-      "created": "1794932517207",
       "deleted": "0"
     }
   ],
@@ -10439,7 +10429,7 @@
       "views": "7",
       "last_view": "1608575884065",
       "modifier": "bmUser_en_unitsystem_metric",
-      "modified": "1794932891251",
+      "modified": "1608575884065",
       "creator": "bmUser_en_unitsystem_metric",
       "created": "1608575697717"
     },
@@ -26285,6 +26275,34 @@
       "unit": "1"
     },
     {
+      "_id": "9075",
+      "id_recipe": "6015",
+      "id_ingredient": "181",
+      "amount": 60,
+      "unit": "1"
+    },
+    {
+      "_id": "9076",
+      "id_recipe": "6015",
+      "id_ingredient": "6006",
+      "amount": 1,
+      "unit": "2"
+    },
+    {
+      "_id": "9077",
+      "id_recipe": "6015",
+      "id_ingredient": "10",
+      "amount": 2,
+      "unit": "3"
+    },
+    {
+      "_id": "9078",
+      "id_recipe": "6015",
+      "id_ingredient": "6009",
+      "amount": 30,
+      "unit": "1"
+    },
+    {
       "_id": "9079",
       "id_recipe": "6016",
       "id_ingredient": "69",
@@ -26561,34 +26579,6 @@
       "_id": "9121",
       "id_recipe": "253",
       "id_ingredient": "98",
-      "amount": 3,
-      "unit": "1"
-    },
-    {
-      "_id": "9122",
-      "id_recipe": "6015",
-      "id_ingredient": "181",
-      "amount": 6,
-      "unit": "1"
-    },
-    {
-      "_id": "9123",
-      "id_recipe": "6015",
-      "id_ingredient": "6006",
-      "amount": 1,
-      "unit": "2"
-    },
-    {
-      "_id": "9124",
-      "id_recipe": "6015",
-      "id_ingredient": "10",
-      "amount": 2,
-      "unit": "3"
-    },
-    {
-      "_id": "9125",
-      "id_recipe": "6015",
-      "id_ingredient": "6011",
       "amount": 3,
       "unit": "1"
     }
