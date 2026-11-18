@@ -14,22 +14,36 @@
 <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
 <aside class="app-drawer" id="appDrawer" aria-label="Barbuch-Menü" aria-hidden="true">
   <div class="drawer-head"><h2>Barbuch</h2><button class="drawer-close" id="closeMenu" type="button" aria-label="Menü schließen">×</button></div>
-  <section class="menu-group"><h3>Einstellungen</h3><button class="menu-action" id="importBtn" type="button"><span aria-hidden="true">↥</span> Datei importieren</button><button class="menu-action" id="exportBtn" type="button" disabled><span aria-hidden="true">↧</span> Datei exportieren</button><button class="menu-action" id="themeToggle" type="button" aria-pressed="true"><span aria-hidden="true">☀</span><span class="theme-label" id="themeToggleLabel">Zum hellen Theme wechseln</span></button><input id="fileInput" type="file" accept=".json,application/json" hidden></section>
+  <section class="menu-group">
+    <button class="menu-heading" id="settingsToggle" type="button" aria-expanded="false" aria-controls="settingsContent"><span>Einstellungen</span><span class="menu-chevron" aria-hidden="true">▾</span></button>
+    <div class="menu-subpanel" id="settingsContent" hidden>
+      <button class="menu-action" id="importBtn" type="button"><span aria-hidden="true">↥</span> Datei importieren</button>
+      <button class="menu-action" id="exportBtn" type="button" disabled><span aria-hidden="true">↧</span> Datei exportieren</button>
+      <button class="menu-action" id="themeToggle" type="button" aria-pressed="true"><span aria-hidden="true">☀</span><span class="theme-label" id="themeToggleLabel">Zum hellen Theme wechseln</span></button>
+      <input id="fileInput" type="file" accept=".json,application/json" hidden>
+    </div>
+  </section>
+  
+  <section class="menu-group"><button class="menu-heading" id="filtersToggle" type="button" aria-expanded="false" aria-controls="filtersContent" disabled><span>Filter</span><span class="menu-chevron" aria-hidden="true">▾</span></button>
+    <div class="menu-subpanel" id="filtersContent" hidden>
+      <div class="filter-controls">
+        <details class="filter-check-group"><summary>Verfügbarkeit</summary><div class="filter-check-list" id="availabilityFilter" role="group" aria-label="Verfügbarkeit"><label class="filter-check"><input type="checkbox" value="complete"><span>Alle Zutaten vorhanden</span></label><label class="filter-check"><input type="checkbox" value="missing"><span>Zutaten fehlen</span></label></div><small class="filter-hint">Keine Auswahl zeigt alle Rezepte. Mehrere Optionen werden gemeinsam berücksichtigt.</small></details>
+        <details class="filter-check-group"><summary>Bewertung</summary><div class="filter-check-list" id="ratingFilter" role="group" aria-label="Mindestbewertung"><label class="filter-check"><input type="checkbox" value="4"><span>★ 4+ Sterne</span></label><label class="filter-check"><input type="checkbox" value="3"><span>★ 3+ Sterne</span></label></div><small class="filter-hint">Keine Auswahl zeigt alle Bewertungen. Mehrere Optionen werden gemeinsam berücksichtigt.</small></details>
+        <details class="filter-check-group"><summary>Kategorie</summary><div class="filter-check-list" id="categoryFilter" role="group" aria-label="Kategorien"></div><small class="filter-hint">Keine Auswahl zeigt alle Kategorien. Mehrere Kategorien können gleichzeitig angehakt werden.</small></details>
+        <details class="filter-check-group"><summary>Grundgeschmack</summary><div class="filter-check-list" id="tasteFilter" role="group" aria-label="Grundgeschmäcker"><label class="filter-check"><input type="checkbox" value="0"><span>Nicht definiert</span></label><label class="filter-check"><input type="checkbox" value="1"><span>Süß / Fruchtig</span></label><label class="filter-check"><input type="checkbox" value="2"><span>Herb / Bitter / Würzig</span></label><label class="filter-check"><input type="checkbox" value="3"><span>Sauer / Stark</span></label></div><small class="filter-hint">Keine Auswahl zeigt alle Grundgeschmäcker.</small></details>
+        <details class="filter-check-group"><summary>Alkoholstärke</summary><div class="filter-check-list" id="alcoholFilter" role="group" aria-label="Alkoholstärken"><label class="filter-check"><input type="checkbox" value="-1"><span>Alkoholfrei</span></label><label class="filter-check"><input type="checkbox" value="0"><span>Nicht angegeben</span></label><label class="filter-check"><input type="checkbox" value="1"><span>Leicht</span></label><label class="filter-check"><input type="checkbox" value="2"><span>Mittel</span></label><label class="filter-check"><input type="checkbox" value="3"><span>Stark</span></label></div><small class="filter-hint">Keine Auswahl zeigt alle Alkoholstärken.</small></details>
+        <details class="filter-check-group"><summary>Konsistenz</summary><div class="filter-check-list" id="consistencyFilter" role="group" aria-label="Konsistenzen"><label class="filter-check"><input type="checkbox" value="0"><span>Nicht angegeben</span></label><label class="filter-check"><input type="checkbox" value="1"><span>Flüssig</span></label><label class="filter-check"><input type="checkbox" value="2"><span>Cremig / Gefroren</span></label></div><small class="filter-hint">Keine Auswahl zeigt alle Konsistenzen.</small></details>
+        <button class="btn reset-filters" id="resetFiltersBtn" type="button">Filter zurücksetzen</button>
+      </div>
+    </div>
+  </section>
+  
   <section class="menu-group"><button class="menu-heading" id="ingredientsToggle" type="button" aria-expanded="false" aria-controls="ingredientsContent" disabled><span>Zutaten</span><span class="menu-chevron" aria-hidden="true">▾</span></button>
     <div class="menu-subpanel" id="ingredientsContent" hidden><p class="hint">Hake ab, was du zu Hause hast. Passende Cocktails werden hervorgehoben.</p><input class="search" id="ingredientSearch" placeholder="Zutat suchen …" aria-label="Zutat suchen"><p class="owned-summary">Vorhanden: <strong id="ownedCount">0 / 0</strong></p><div class="ingredient-list" id="ingredientList"></div>
       <form class="add-ing" id="addIngredientForm"><div class="add-ing-row"><input id="newIngredient" placeholder="Neue Zutat …" required maxlength="80"><button class="btn primary" type="submit" aria-label="Zutat hinzufügen">+</button></div><label class="alcoholic-label"><input type="checkbox" id="newIngredientAlcoholic"> Zutat ist alkoholisch</label></form><div class="notice">Änderungen bleiben lokal in deinem Browser, bis du die JSON-Datei exportierst.</div>
     </div>
   </section>
-  <section class="menu-group"><button class="menu-heading" id="filtersToggle" type="button" aria-expanded="false" aria-controls="filtersContent" disabled><span>Filter</span><span class="menu-chevron" aria-hidden="true">▾</span></button>
-    <div class="menu-subpanel filter-controls" id="filtersContent" hidden>
-      <label for="availabilityFilter">Verfügbarkeit</label><select id="availabilityFilter"><option value="">Alle Rezepte</option><option value="complete">Alles vorhanden</option><option value="missing">Zutaten fehlen</option></select>
-      <label for="ratingFilter">Bewertung</label><select id="ratingFilter"><option value="">Jedes Rating</option><option value="4">★ 4+ Sterne</option><option value="3">★ 3+ Sterne</option></select>
-      <label for="categoryFilter">Kategorie</label><select id="categoryFilter"><option value="">Alle Kategorien</option></select>
-      <label for="tasteFilter">Grundgeschmack</label><select id="tasteFilter"><option value="">Jeder Geschmack</option><option value="1">Süß / Fruchtig</option><option value="2">Herb / Bitter / Würzig</option><option value="3">Sauer / Stark</option></select>
-      <label for="alcoholFilter">Alkoholstärke</label><select id="alcoholFilter"><option value="">Jede Stärke</option><option value="-1">Alkoholfrei</option><option value="1">Leicht</option><option value="2">Mittel</option><option value="3">Stark</option></select>
-      <label for="consistencyFilter">Konsistenz</label><select id="consistencyFilter"><option value="">Jede Konsistenz</option><option value="1">Flüssig</option><option value="2">Cremig / Gefroren</option></select><button class="btn reset-filters" id="resetFiltersBtn" type="button">Filter zurücksetzen</button>
-    </div>
-  </section>
+  
   <button class="btn primary new-recipe-menu" id="newRecipeBtn" type="button" disabled>＋ Neues Rezept</button>
 </aside>
 <div class="shell"><main class="main">
