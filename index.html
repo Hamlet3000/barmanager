@@ -23,7 +23,6 @@
       <input id="fileInput" type="file" accept=".json,application/json" hidden>
     </div>
   </section>
-  
   <section class="menu-group"><button class="menu-heading" id="filtersToggle" type="button" aria-expanded="false" aria-controls="filtersContent" disabled><span>Filter</span><span class="menu-chevron" aria-hidden="true">▾</span></button>
     <div class="menu-subpanel" id="filtersContent" hidden>
       <div class="filter-controls">
@@ -37,13 +36,11 @@
       </div>
     </div>
   </section>
-  
   <section class="menu-group"><button class="menu-heading" id="ingredientsToggle" type="button" aria-expanded="false" aria-controls="ingredientsContent" disabled><span>Zutaten</span><span class="menu-chevron" aria-hidden="true">▾</span></button>
     <div class="menu-subpanel" id="ingredientsContent" hidden><p class="hint">Hake ab, was du zu Hause hast. Passende Cocktails werden hervorgehoben.</p><input class="search" id="ingredientSearch" placeholder="Zutat suchen …" aria-label="Zutat suchen"><p class="owned-summary">Vorhanden: <strong id="ownedCount">0 / 0</strong></p><div class="ingredient-list" id="ingredientList"></div>
-      <form class="add-ing" id="addIngredientForm"><div class="add-ing-row"><input id="newIngredient" placeholder="Neue Zutat …" required maxlength="80"><button class="btn primary" type="submit" aria-label="Zutat hinzufügen">+</button></div><label class="alcoholic-label"><input type="checkbox" id="newIngredientAlcoholic"> Zutat ist alkoholisch</label></form><div class="notice">Änderungen bleiben lokal in deinem Browser, bis du die JSON-Datei exportierst.</div>
+      <form class="add-ing" id="addIngredientForm"><div class="add-ing-row"><input id="newIngredient" placeholder="Neue Zutat …" required maxlength="80"><button class="btn primary" type="submit" aria-label="Zutat hinzufügen">+</button></div></form><div class="notice">Änderungen bleiben lokal in deinem Browser, bis du die JSON-Datei exportierst.</div>
     </div>
   </section>
-  
   <button class="btn primary new-recipe-menu" id="newRecipeBtn" type="button" disabled>＋ Neues Rezept</button>
 </aside>
 <div class="shell"><main class="main">
