@@ -454,11 +454,11 @@
       "title": "Brandy",
       "alcoholic": "1",
       "available": "0",
-      "modified": "0",
+      "modified": "1795083123526",
       "creator": "bmSystem",
       "created": "0",
       "deleted": "0",
-      "color": "#C99566"
+      "color": "#FF9D47"
     },
     {
       "_id": "34",
@@ -1123,11 +1123,11 @@
       "alcoholic": "1",
       "available": "1",
       "modifier": "bmUser_en_unitsystem_metric",
-      "modified": "1645197837778",
+      "modified": "1795083180947",
       "creator": "bmSystem",
       "created": "0",
       "deleted": "0",
-      "color": "#E9E1C9"
+      "color": "#FFFFFF"
     },
     {
       "_id": "99",
