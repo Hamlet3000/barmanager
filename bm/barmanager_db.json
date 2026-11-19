@@ -66,11 +66,6 @@
       "drawable": "ic_glas_cocktailschale"
     },
     {
-      "_id": "6",
-      "title": "Cognac",
-      "drawable": "ic_glas_cognac"
-    },
-    {
       "_id": "7",
       "title": "Hurricane",
       "drawable": "ic_glas_hurricane"
@@ -99,11 +94,6 @@
       "_id": "10",
       "title": "Tasse",
       "drawable": "ic_glas_tasse"
-    },
-    {
-      "_id": "5",
-      "title": "Tulpe",
-      "drawable": "ic_glas_tulpe"
     },
     {
       "_id": "3",
