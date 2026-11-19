@@ -687,11 +687,11 @@
       "title": "Creme de Cacao weiß",
       "alcoholic": "1",
       "available": "0",
-      "modified": "0",
+      "modified": "1795082368253",
       "creator": "bmSystem",
       "created": "0",
       "deleted": "0",
-      "color": "#9B786F"
+      "color": "#FCFCFC"
     },
     {
       "_id": "57",
@@ -709,11 +709,11 @@
       "title": "Creme de Menthe grün",
       "alcoholic": "1",
       "available": "0",
-      "modified": "0",
+      "modified": "1795082360603",
       "creator": "bmSystem",
       "created": "0",
       "deleted": "0",
-      "color": "#E3FFFC"
+      "color": "#18CC00"
     },
     {
       "_id": "59",
