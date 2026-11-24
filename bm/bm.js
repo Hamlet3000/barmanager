@@ -5,6 +5,11 @@
   const THEME_KEY = 'barbuch-theme-v1';
   let db = null;
   let newIngredientAlcoholic = false;
+  /** Aktuell gefilterte/sortierte Rezepte (für Detail-Navigation). */
+  let visibleRecipes = [];
+  let currentDetailId = null;
+  let detailAnimating = false;
+  const detailSwipe = { active: false, startX: 0, startY: 0, dx: 0, dy: 0, pointerId: null };
 
   const $ = (selector) => document.querySelector(selector);
   const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({
@@ -211,6 +216,7 @@
     });
 
     recipes.sort((a, b) => a.title.localeCompare(b.title, 'de'));
+    visibleRecipes = recipes;
     $('#resultLine').textContent = `${recipes.length} ${recipes.length === 1 ? 'Rezept' : 'Rezepte'}${availability.length === 1 && availability[0] === 'complete' ? ' · alle Zutaten vorhanden' : ''}`;
 
     $('#recipeGrid').innerHTML = recipes.length
@@ -249,6 +255,13 @@
   function render() {
     renderIngredients();
     renderRecipes();
+    if (currentDetailId && $('#detailModal') && $('#detailModal').classList.contains('open')) {
+      if (!visibleRecipes.some((recipe) => String(recipe._id) === String(currentDetailId))) {
+        closeDetail();
+      } else {
+        updateDetailNav();
+      }
+    }
   }
 
   function unitOptions(selected) {
@@ -359,10 +372,7 @@
     </svg>`;
   }
 
-  function openDetail(id) {
-    const recipe = byId(db.recipes, id);
-    if (!recipe) return;
-
+  function fillDetailContent(recipe) {
     const state = recipeState(recipe);
     const links = state.links
       .map((link) => ({ item: byId(db.ingredients, link.id_ingredient), link }))
@@ -398,11 +408,181 @@
       ? glassSvg(recipe.glass || '1', layers.map((layer) => ({ ...layer, ratio: layer.amount / sum })))
       : '<div class="detail-empty-glass">Kein Rezeptinhalt</div>';
     $('#detailEditBtn').dataset.editId = String(recipe._id);
-    $('#detailModal').classList.add('open');
+    updateDetailNav();
+  }
+
+  function updateDetailNav() {
+    const index = visibleRecipes.findIndex((recipe) => String(recipe._id) === String(currentDetailId));
+    const total = visibleRecipes.length;
+    const counter = $('#detailNavCounter');
+    if (counter) {
+      counter.textContent = index >= 0 && total > 0 ? `${index + 1} / ${total}` : '';
+    }
+  }
+
+  function openDetail(id, direction = null) {
+    const recipe = byId(db.recipes, id);
+    if (!recipe) return;
+
+    currentDetailId = String(recipe._id);
+    const modal = $('#detailModal');
+    const panel = document.querySelector('.detail-modal');
+    const alreadyOpen = modal.classList.contains('open');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (alreadyOpen && direction && panel && !reduceMotion) {
+      detailAnimating = true;
+      // Durchgängige Bewegung in Wischrichtung (kein Bounce):
+      // next: alles nach links  → Exit links, Entry von rechts
+      // prev: alles nach rechts → Exit rechts, Entry von links
+      const exitX = direction === 'next' ? '-110%' : '110%';
+      const enterX = direction === 'next' ? '110%' : '-110%';
+
+      panel.style.transition = 'transform .28s ease, opacity .28s ease';
+      panel.style.transform = `translateX(${exitX})`;
+      panel.style.opacity = '0';
+
+      let finished = false;
+      const finish = () => {
+        if (finished) return;
+        finished = true;
+        panel.removeEventListener('transitionend', onOutEnd);
+        fillDetailContent(recipe);
+        panel.style.transition = 'none';
+        panel.style.transform = `translateX(${enterX})`;
+        panel.style.opacity = '0';
+        void panel.offsetWidth;
+        requestAnimationFrame(() => {
+          panel.style.transition = 'transform .28s ease, opacity .28s ease';
+          panel.style.transform = 'translateX(0)';
+          panel.style.opacity = '1';
+          setTimeout(() => {
+            panel.style.transition = '';
+            panel.style.transform = '';
+            panel.style.opacity = '';
+            detailAnimating = false;
+          }, 300);
+        });
+      };
+
+      const onOutEnd = (event) => {
+        if (event.target !== panel) return;
+        if (event.propertyName && event.propertyName !== 'transform') return;
+        finish();
+      };
+      panel.addEventListener('transitionend', onOutEnd);
+      setTimeout(finish, 300);
+    } else {
+      fillDetailContent(recipe);
+      modal.classList.add('open');
+      detailAnimating = false;
+    }
+  }
+
+  function navigateDetail(delta) {
+    if (!currentDetailId || detailAnimating || !visibleRecipes.length) return;
+    const index = visibleRecipes.findIndex((recipe) => String(recipe._id) === String(currentDetailId));
+    if (index < 0) return;
+    const nextIndex = index + delta;
+    if (nextIndex < 0 || nextIndex >= visibleRecipes.length) return;
+    const direction = delta > 0 ? 'next' : 'prev';
+    openDetail(visibleRecipes[nextIndex]._id, direction);
   }
 
   function closeDetail() {
     $('#detailModal').classList.remove('open');
+    currentDetailId = null;
+    detailAnimating = false;
+    const panel = document.querySelector('.detail-modal');
+    if (panel) {
+      panel.style.transform = '';
+      panel.style.opacity = '';
+      panel.style.transition = '';
+    }
+    detailSwipe.active = false;
+  }
+
+  function onDetailPointerDown(event) {
+    if (event.button != null && event.button !== 0) return;
+    if (event.target.closest('button, a, input, select, textarea, label')) return;
+    const panel = document.querySelector('.detail-modal');
+    if (!panel || !panel.contains(event.target)) return;
+    detailSwipe.active = true;
+    detailSwipe.pointerId = event.pointerId;
+    detailSwipe.startX = event.clientX;
+    detailSwipe.startY = event.clientY;
+    detailSwipe.dx = 0;
+    detailSwipe.dy = 0;
+    try {
+      panel.setPointerCapture(event.pointerId);
+    } catch (error) {
+      // optional
+    }
+  }
+
+  function onDetailPointerMove(event) {
+    if (!detailSwipe.active || detailSwipe.pointerId !== event.pointerId || detailAnimating) return;
+    detailSwipe.dx = event.clientX - detailSwipe.startX;
+    detailSwipe.dy = event.clientY - detailSwipe.startY;
+    if (Math.abs(detailSwipe.dx) > Math.abs(detailSwipe.dy) && Math.abs(detailSwipe.dx) > 8) {
+      const panel = document.querySelector('.detail-modal');
+      if (panel) {
+        const damp = Math.max(-140, Math.min(140, detailSwipe.dx * 0.4));
+        panel.style.transition = 'none';
+        panel.style.transform = `translateX(${damp}px)`;
+        panel.style.opacity = String(1 - Math.min(0.2, Math.abs(damp) / 500));
+      }
+    }
+  }
+
+  function onDetailPointerUp(event) {
+    if (!detailSwipe.active || detailSwipe.pointerId !== event.pointerId) return;
+    detailSwipe.active = false;
+    const panel = document.querySelector('.detail-modal');
+    const dx = detailSwipe.dx;
+    const dy = detailSwipe.dy;
+    const threshold = Math.min(80, window.innerWidth * 0.18);
+
+    try {
+      if (panel) panel.releasePointerCapture(event.pointerId);
+    } catch (error) {
+      // optional
+    }
+
+    // Bei ausreichendem horizontalen Wisch: Exit-Animation aus aktueller Drag-Position fortsetzen
+    if (Math.abs(dx) >= threshold && Math.abs(dx) >= Math.abs(dy) * 1.2) {
+      if (dx < 0) navigateDetail(1);
+      else navigateDetail(-1);
+      return;
+    }
+
+    // Sonst zurückfedern
+    if (panel) {
+      panel.style.transition = 'transform .22s ease, opacity .22s ease';
+      panel.style.transform = 'translateX(0)';
+      panel.style.opacity = '1';
+      setTimeout(() => {
+        panel.style.transition = '';
+        panel.style.transform = '';
+        panel.style.opacity = '';
+      }, 240);
+    }
+  }
+
+  function onDetailPointerCancel(event) {
+    if (!detailSwipe.active || detailSwipe.pointerId !== event.pointerId) return;
+    detailSwipe.active = false;
+    const panel = document.querySelector('.detail-modal');
+    if (panel) {
+      panel.style.transition = 'transform .22s ease, opacity .22s ease';
+      panel.style.transform = 'translateX(0)';
+      panel.style.opacity = '1';
+      setTimeout(() => {
+        panel.style.transition = '';
+        panel.style.transform = '';
+        panel.style.opacity = '';
+      }, 240);
+    }
   }
 
   function openEditor(id = null) {
@@ -720,10 +900,34 @@
     if (id) openEditor(id);
   });
 
+  const detailPanel = document.querySelector('.detail-modal');
+  if (detailPanel) {
+    detailPanel.addEventListener('pointerdown', onDetailPointerDown);
+    detailPanel.addEventListener('pointermove', onDetailPointerMove);
+    detailPanel.addEventListener('pointerup', onDetailPointerUp);
+    detailPanel.addEventListener('pointercancel', onDetailPointerCancel);
+    detailPanel.addEventListener('lostpointercapture', onDetailPointerCancel);
+  }
+
   document.addEventListener('keydown', (event) => {
+    if ($('#detailModal').classList.contains('open')) {
+      if (event.key === 'Escape') {
+        closeDetail();
+        return;
+      }
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        navigateDetail(-1);
+        return;
+      }
+      if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        navigateDetail(1);
+        return;
+      }
+    }
     if (event.key !== 'Escape') return;
-    if ($('#detailModal').classList.contains('open')) closeDetail();
-    else if ($('#recipeModal').classList.contains('open')) closeEditor();
+    if ($('#recipeModal').classList.contains('open')) closeEditor();
     else if ($('#appDrawer').classList.contains('open')) closeMenu();
   });
 
