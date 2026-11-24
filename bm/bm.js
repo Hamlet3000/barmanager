@@ -236,7 +236,7 @@
         return `<article class="panel recipe ${state.complete ? 'complete' : ''}" data-open-detail="${esc(recipe._id)}" tabindex="0" role="button" aria-label="${esc(recipe.title)} anzeigen">
           <div class="recipe-top">
             <h3>${esc(recipe.title)}</h3>
-            <span class="tag ${state.complete ? 'ready' : ''}">${state.complete ? '✓ Mixbar' : esc(categoryName(recipe.category))}</span>
+            <span class="tag ${state.complete ? 'ready' : ''}">${state.complete ? `✓ ${esc(categoryName(recipe.category))}` : esc(categoryName(recipe.category))}</span>
           </div>
           <div class="recipe-meta">
             <span>${esc(categoryName(recipe.category))}${glassName(recipe.glass) ? ` · ${esc(glassName(recipe.glass))}` : ''}</span>
@@ -381,10 +381,16 @@
     const sum = layers.reduce((total, layer) => total + layer.amount, 0) || 1;
 
     $('#detailTitle').textContent = recipe.title;
-    const meta = [`<span class="tag ${state.complete ? 'ready' : ''}">${state.complete ? '✓ Mixbar' : esc(categoryName(recipe.category))}</span>`];
+    // Immer Kategorie; Zutaten-Zaehler bei vollstaendig mit Haken und hellgruen.
+    const meta = [`<span class="tag">${esc(categoryName(recipe.category))}</span>`];
     if (glassName(recipe.glass)) meta.push(`<span class="tag">${esc(glassName(recipe.glass))}</span>`);
     if (Number(recipe.rating || 0) > 0) meta.push(`<span class="rating">★ ${Number(recipe.rating).toFixed(1)}</span>`);
-    if (state.total) meta.push(`<span class="tag">${state.owned}/${state.total} Zutaten</span>`);
+    if (state.total) {
+      const countLabel = state.complete
+        ? `✓ ${state.owned}/${state.total} Zutaten`
+        : `${state.owned}/${state.total} Zutaten`;
+      meta.push(`<span class="tag ${state.complete ? 'ready' : ''}">${countLabel}</span>`);
+    }
     $('#detailMeta').innerHTML = meta.join('');
 
     $('#detailIngredients').innerHTML = links.length
@@ -432,9 +438,6 @@
 
     if (alreadyOpen && direction && panel && !reduceMotion) {
       detailAnimating = true;
-      // Durchgängige Bewegung in Wischrichtung (kein Bounce):
-      // next: alles nach links  → Exit links, Entry von rechts
-      // prev: alles nach rechts → Exit rechts, Entry von links
       const exitX = direction === 'next' ? '-110%' : '110%';
       const enterX = direction === 'next' ? '110%' : '-110%';
 
@@ -513,11 +516,7 @@
     detailSwipe.startY = event.clientY;
     detailSwipe.dx = 0;
     detailSwipe.dy = 0;
-    try {
-      panel.setPointerCapture(event.pointerId);
-    } catch (error) {
-      // optional
-    }
+    try { panel.setPointerCapture(event.pointerId); } catch (error) { /* optional */ }
   }
 
   function onDetailPointerMove(event) {
@@ -542,30 +541,17 @@
     const dx = detailSwipe.dx;
     const dy = detailSwipe.dy;
     const threshold = Math.min(80, window.innerWidth * 0.18);
-
-    try {
-      if (panel) panel.releasePointerCapture(event.pointerId);
-    } catch (error) {
-      // optional
-    }
-
-    // Bei ausreichendem horizontalen Wisch: Exit-Animation aus aktueller Drag-Position fortsetzen
+    try { if (panel) panel.releasePointerCapture(event.pointerId); } catch (error) { /* optional */ }
     if (Math.abs(dx) >= threshold && Math.abs(dx) >= Math.abs(dy) * 1.2) {
       if (dx < 0) navigateDetail(1);
       else navigateDetail(-1);
       return;
     }
-
-    // Sonst zurückfedern
     if (panel) {
       panel.style.transition = 'transform .22s ease, opacity .22s ease';
       panel.style.transform = 'translateX(0)';
       panel.style.opacity = '1';
-      setTimeout(() => {
-        panel.style.transition = '';
-        panel.style.transform = '';
-        panel.style.opacity = '';
-      }, 240);
+      setTimeout(() => { panel.style.transition = ''; panel.style.transform = ''; panel.style.opacity = ''; }, 240);
     }
   }
 
@@ -577,13 +563,10 @@
       panel.style.transition = 'transform .22s ease, opacity .22s ease';
       panel.style.transform = 'translateX(0)';
       panel.style.opacity = '1';
-      setTimeout(() => {
-        panel.style.transition = '';
-        panel.style.transform = '';
-        panel.style.opacity = '';
-      }, 240);
+      setTimeout(() => { panel.style.transition = ''; panel.style.transform = ''; panel.style.opacity = ''; }, 240);
     }
   }
+
 
   function openEditor(id = null) {
     const recipe = id ? byId(db.recipes, id) : null;

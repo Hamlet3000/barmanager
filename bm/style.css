@@ -38,6 +38,9 @@ body.theme-dark{--ink:#e5eee8;--muted:#a8b6ae;--cream:#111814;--green:#26785d;--
 .detail-modal{touch-action:pan-y;will-change:transform,opacity}
 .detail-nav-counter{position:absolute;top:14px;left:14px;z-index:3;font-size:12px;font-weight:650;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:20px;padding:4px 12px;pointer-events:none;box-shadow:0 2px 8px #0001}
 body.theme-dark .detail-nav-counter{background:#1b2520;border-color:var(--line);color:var(--muted)}
+/* Zutaten-Tag in der Detailansicht hellgrün, wenn vollständig */
+.detail-meta .tag.ready{color:#176347;background:#dff1e6}
+body.theme-dark .detail-meta .tag.ready{background:#244734;color:#a8e3bd}
 @media(max-width:600px){
   .detail-nav-counter{top:10px;left:10px;font-size:11px;padding:3px 10px}
 }
