@@ -292,7 +292,7 @@
     const text = (description || '').toLowerCase();
     if (/muddl|zerreib|zerstoß|zerdrücken/.test(text)) return 'Muddle';
     if (/shaken|schütteln|shake/.test(text)) return 'Shake';
-    if (/rühren|stir|gerührt/.test(text)) return 'Stir';
+    if (/rühren|verrühren|vermischen|stir|gerührt/.test(text)) return 'Stir';
     if (/blend|mixen|pürier/.test(text)) return 'Blend';
     if (/build|direkt im glas|ins glas/.test(text)) return 'Build';
     return null;
