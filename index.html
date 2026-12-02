@@ -118,6 +118,15 @@
       <div class="detail-info">
         <h2 id="detailTitle">Cocktail</h2><div class="detail-meta" id="detailMeta"></div>
         <div class="detail-section"><h3>Zutaten</h3><ul class="detail-ings" id="detailIngredients"></ul></div>
+        <div class="detail-section detail-alcohol-section" id="detailAlcoholSection">
+          <h3>Alkohol</h3>
+          <div class="alcohol-strength-display detail-alcohol" aria-live="polite">
+            <div class="alcohol-bar" role="img" id="detailAlcoholBar" aria-label="Alkoholstärke">
+              <div class="alcohol-bar-fill" id="detailAlcoholFill"></div>
+            </div>
+            <span class="alcohol-strength-label" id="detailAlcoholLabel">Alkoholfrei</span>
+          </div>
+        </div>
         <div class="detail-section" id="detailPrepSection"><h3>Zubereitung</h3><div id="detailMethod"></div><div class="detail-prep" id="detailPrep"></div></div>
         <div class="detail-actions"><button class="btn" type="button" id="detailCloseBtn">Schließen</button><button class="btn primary" type="button" id="detailEditBtn">Bearbeiten</button></div>
       </div>
@@ -137,10 +146,19 @@
         <div class="field"><label for="recipeGlass">Glas</label><select id="recipeGlass"></select></div>
         <div class="field"><label for="recipeTaste">Grundgeschmack</label><select id="recipeTaste"><option value="0">Nicht definiert</option><option value="1">Süß / Fruchtig</option><option value="2">Herb / Bitter / Würzig</option><option value="3">Sauer / Stark</option></select></div>
         <div class="field"><label for="recipeConsistency">Konsistenz</label><select id="recipeConsistency"><option value="0">Nicht angegeben</option><option value="1">Flüssig</option><option value="2">Cremig / Gefroren</option></select></div>
-        <div class="field full">
+        <div class="field">
           <label>Bewertung (Sterne 0–5)</label>
           <input id="recipeRating" type="hidden" value="0">
           <div class="star-rating-editor" id="recipeRatingStars" role="group" aria-label="Bewertung von 0 bis 5 Sternen"></div>
+        </div>
+        <div class="field">
+          <label for="recipeAlcoholBar">Alkohol</label>
+          <div class="alcohol-strength-display" aria-live="polite">
+            <div class="alcohol-bar" role="img" id="recipeAlcoholBar" aria-label="Alkoholstärke">
+              <div class="alcohol-bar-fill" id="recipeAlcoholFill"></div>
+            </div>
+            <span class="alcohol-strength-label" id="recipeAlcoholLabel">Alkoholfrei</span>
+          </div>
         </div>
         <div class="field full"><label for="recipeDescription">Zubereitung / Notiz</label><textarea id="recipeDescription" maxlength="2000"></textarea></div>
       </div>
