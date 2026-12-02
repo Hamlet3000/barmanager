@@ -135,9 +135,13 @@
         <div class="field full"><label for="recipeTitle">Name</label><input id="recipeTitle" required maxlength="120"></div>
         <div class="field"><label for="recipeCategory">Kategorie</label><select id="recipeCategory"></select></div>
         <div class="field"><label for="recipeGlass">Glas</label><select id="recipeGlass"></select></div>
-        <div class="field"><label for="recipeRating">Bewertung (Sterne 0–5)</label><input id="recipeRating" type="number" min="0" max="5" step="0.5" value="0"></div>
         <div class="field"><label for="recipeTaste">Grundgeschmack</label><select id="recipeTaste"><option value="0">Nicht definiert</option><option value="1">Süß / Fruchtig</option><option value="2">Herb / Bitter / Würzig</option><option value="3">Sauer / Stark</option></select></div>
         <div class="field"><label for="recipeConsistency">Konsistenz</label><select id="recipeConsistency"><option value="0">Nicht angegeben</option><option value="1">Flüssig</option><option value="2">Cremig / Gefroren</option></select></div>
+        <div class="field full">
+          <label>Bewertung (Sterne 0–5)</label>
+          <input id="recipeRating" type="hidden" value="0">
+          <div class="star-rating-editor" id="recipeRatingStars" role="group" aria-label="Bewertung von 0 bis 5 Sternen"></div>
+        </div>
         <div class="field full"><label for="recipeDescription">Zubereitung / Notiz</label><textarea id="recipeDescription" maxlength="2000"></textarea></div>
       </div>
       <div class="section-label">Zutaten</div>
@@ -150,6 +154,6 @@
     </form>
   </div>
 </div>
-<script src="./bm/bm.js?v=recipe-form-clean-1"></script>
+<script src="./bm/bm.js?v=recipe-rating-card-2"></script>
 </body>
 </html>
