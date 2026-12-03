@@ -2,12 +2,12 @@
   "dbVersion": 84,
   "category": [
     {
-      "_id": "2",
-      "title": "Aperitif"
-    },
-    {
       "_id": "1",
       "title": "Bowle"
+    },
+    {
+      "_id": "2",
+      "title": "Aperitif"
     },
     {
       "_id": "3",
@@ -16,10 +16,6 @@
     {
       "_id": "4",
       "title": "Frozen Drink"
-    },
-    {
-      "_id": "12",
-      "title": "Heißgetränk"
     },
     {
       "_id": "5",
@@ -48,13 +44,17 @@
     {
       "_id": "11",
       "title": "Sodalong"
+    },
+    {
+      "_id": "12",
+      "title": "Heißgetränk"
     }
   ],
   "glasses": [
     {
-      "_id": "5",
-      "title": "Bowle",
-      "drawable": "ic_glas_bowle"
+      "_id": "1",
+      "title": "Longdrink",
+      "drawable": "ic_glas_longdrink"
     },
     {
       "_id": "2",
@@ -62,19 +62,9 @@
       "drawable": "ic_glas_cocktailschale"
     },
     {
-      "_id": "7",
-      "title": "Hurricane",
-      "drawable": "ic_glas_hurricane"
-    },
-    {
-      "_id": "9",
-      "title": "Krug",
-      "drawable": "ic_glas_krug"
-    },
-    {
-      "_id": "1",
-      "title": "Longdrink",
-      "drawable": "ic_glas_longdrink"
+      "_id": "3",
+      "title": "Tumbler",
+      "drawable": "ic_glas_tumbler"
     },
     {
       "_id": "4",
@@ -82,9 +72,9 @@
       "drawable": "ic_glas_sekt"
     },
     {
-      "_id": "8",
-      "title": "Shot",
-      "drawable": "ic_glas_shot"
+      "_id": "5",
+      "title": "Bowle",
+      "drawable": "ic_glas_bowle"
     },
     {
       "_id": "6",
@@ -92,9 +82,96 @@
       "drawable": "ic_glas_tasse"
     },
     {
+      "_id": "7",
+      "title": "Hurricane",
+      "drawable": "ic_glas_hurricane"
+    },
+    {
+      "_id": "8",
+      "title": "Shot",
+      "drawable": "ic_glas_shot"
+    },
+    {
+      "_id": "9",
+      "title": "Krug",
+      "drawable": "ic_glas_krug"
+    }
+  ],
+  "units": [
+    {
+      "_id": "1",
+      "title": "cl",
+      "factor": 1
+    },
+    {
+      "_id": "2",
+      "title": "BL",
+      "factor": 0
+    },
+    {
       "_id": "3",
-      "title": "Tumbler",
-      "drawable": "ic_glas_tumbler"
+      "title": "dash(es)",
+      "factor": 0
+    },
+    {
+      "_id": "4",
+      "title": "g",
+      "factor": 0
+    },
+    {
+      "_id": "5",
+      "title": "EL",
+      "factor": 1
+    },
+    {
+      "_id": "6",
+      "title": "drittel",
+      "factor": 0
+    },
+    {
+      "_id": "7",
+      "title": "halbe(r)",
+      "factor": 0
+    },
+    {
+      "_id": "8",
+      "title": "viertel",
+      "factor": 0
+    },
+    {
+      "_id": "9",
+      "title": "fl.oz",
+      "factor": 2
+    },
+    {
+      "_id": "10",
+      "title": "ganze(r)",
+      "factor": 0
+    },
+    {
+      "_id": "11",
+      "title": "Tropfen",
+      "factor": 0
+    },
+    {
+      "_id": "12",
+      "title": "Liter",
+      "factor": 0
+    },
+    {
+      "_id": "13",
+      "title": "Flasche(n)",
+      "factor": 0
+    },
+    {
+      "_id": "14",
+      "title": "oz",
+      "factor": 0
+    },
+    {
+      "_id": "15",
+      "title": "Prise(n)",
+      "factor": 0
     }
   ],
   "ingredients": [
@@ -25106,674 +25183,6 @@
       "id_ingredient": "6014",
       "amount": 1,
       "unit": "15"
-    }
-  ],
-  "recipesToSets": [
-    {
-      "_id": "1",
-      "id_recipe": "9",
-      "id_set": "1"
-    },
-    {
-      "_id": "2",
-      "id_recipe": "14",
-      "id_set": "1"
-    },
-    {
-      "_id": "3",
-      "id_recipe": "20",
-      "id_set": "1"
-    },
-    {
-      "_id": "4",
-      "id_recipe": "26",
-      "id_set": "1"
-    },
-    {
-      "_id": "5",
-      "id_recipe": "42",
-      "id_set": "1"
-    },
-    {
-      "_id": "6",
-      "id_recipe": "50",
-      "id_set": "1"
-    },
-    {
-      "_id": "7",
-      "id_recipe": "67",
-      "id_set": "1"
-    },
-    {
-      "_id": "8",
-      "id_recipe": "73",
-      "id_set": "1"
-    },
-    {
-      "_id": "9",
-      "id_recipe": "74",
-      "id_set": "1"
-    },
-    {
-      "_id": "10",
-      "id_recipe": "76",
-      "id_set": "1"
-    },
-    {
-      "_id": "11",
-      "id_recipe": "79",
-      "id_set": "1"
-    },
-    {
-      "_id": "12",
-      "id_recipe": "80",
-      "id_set": "1"
-    },
-    {
-      "_id": "13",
-      "id_recipe": "81",
-      "id_set": "1"
-    },
-    {
-      "_id": "14",
-      "id_recipe": "82",
-      "id_set": "1"
-    },
-    {
-      "_id": "15",
-      "id_recipe": "127",
-      "id_set": "1"
-    },
-    {
-      "_id": "16",
-      "id_recipe": "128",
-      "id_set": "1"
-    },
-    {
-      "_id": "17",
-      "id_recipe": "159",
-      "id_set": "1"
-    },
-    {
-      "_id": "18",
-      "id_recipe": "191",
-      "id_set": "1"
-    },
-    {
-      "_id": "19",
-      "id_recipe": "214",
-      "id_set": "1"
-    },
-    {
-      "_id": "20",
-      "id_recipe": "249",
-      "id_set": "1"
-    },
-    {
-      "_id": "21",
-      "id_recipe": "292",
-      "id_set": "1"
-    },
-    {
-      "_id": "22",
-      "id_recipe": "297",
-      "id_set": "1"
-    },
-    {
-      "_id": "23",
-      "id_recipe": "342",
-      "id_set": "1"
-    },
-    {
-      "_id": "24",
-      "id_recipe": "343",
-      "id_set": "1"
-    },
-    {
-      "_id": "25",
-      "id_recipe": "344",
-      "id_set": "1"
-    },
-    {
-      "_id": "26",
-      "id_recipe": "345",
-      "id_set": "1"
-    },
-    {
-      "_id": "27",
-      "id_recipe": "346",
-      "id_set": "1"
-    },
-    {
-      "_id": "28",
-      "id_recipe": "347",
-      "id_set": "1"
-    },
-    {
-      "_id": "29",
-      "id_recipe": "403",
-      "id_set": "1"
-    },
-    {
-      "_id": "30",
-      "id_recipe": "404",
-      "id_set": "1"
-    },
-    {
-      "_id": "31",
-      "id_recipe": "405",
-      "id_set": "1"
-    },
-    {
-      "_id": "32",
-      "id_recipe": "9",
-      "id_set": "2"
-    },
-    {
-      "_id": "33",
-      "id_recipe": "12",
-      "id_set": "2"
-    },
-    {
-      "_id": "34",
-      "id_recipe": "30",
-      "id_set": "2"
-    },
-    {
-      "_id": "35",
-      "id_recipe": "52",
-      "id_set": "2"
-    },
-    {
-      "_id": "36",
-      "id_recipe": "69",
-      "id_set": "2"
-    },
-    {
-      "_id": "37",
-      "id_recipe": "83",
-      "id_set": "2"
-    },
-    {
-      "_id": "38",
-      "id_recipe": "166",
-      "id_set": "2"
-    },
-    {
-      "_id": "39",
-      "id_recipe": "249",
-      "id_set": "2"
-    },
-    {
-      "_id": "40",
-      "id_recipe": "344",
-      "id_set": "2"
-    },
-    {
-      "_id": "41",
-      "id_recipe": "345",
-      "id_set": "2"
-    },
-    {
-      "_id": "42",
-      "id_recipe": "242",
-      "id_set": "1001"
-    },
-    {
-      "_id": "43",
-      "id_recipe": "342",
-      "id_set": "1001"
-    },
-    {
-      "_id": "44",
-      "id_recipe": "94",
-      "id_set": "1001"
-    },
-    {
-      "_id": "3165",
-      "id_recipe": "226",
-      "id_set": "3000"
-    },
-    {
-      "_id": "3166",
-      "id_recipe": "2001",
-      "id_set": "3000"
-    },
-    {
-      "_id": "3167",
-      "id_recipe": "411",
-      "id_set": "3000"
-    },
-    {
-      "_id": "3168",
-      "id_recipe": "45",
-      "id_set": "3000"
-    },
-    {
-      "_id": "3169",
-      "id_recipe": "142",
-      "id_set": "3000"
-    },
-    {
-      "_id": "3170",
-      "id_recipe": "91",
-      "id_set": "3000"
-    },
-    {
-      "_id": "3171",
-      "id_recipe": "182",
-      "id_set": "3000"
-    },
-    {
-      "_id": "3172",
-      "id_recipe": "110",
-      "id_set": "3000"
-    },
-    {
-      "_id": "3173",
-      "id_recipe": "109",
-      "id_set": "3000"
-    },
-    {
-      "_id": "3174",
-      "id_recipe": "2004",
-      "id_set": "3000"
-    },
-    {
-      "_id": "3175",
-      "id_recipe": "3000",
-      "id_set": "3000"
-    },
-    {
-      "_id": "3177",
-      "id_recipe": "39",
-      "id_set": "3000"
-    },
-    {
-      "_id": "3178",
-      "id_recipe": "427",
-      "id_set": "3000"
-    },
-    {
-      "_id": "3179",
-      "id_recipe": "178",
-      "id_set": "3000"
-    },
-    {
-      "_id": "3180",
-      "id_recipe": "181",
-      "id_set": "3000"
-    },
-    {
-      "_id": "3181",
-      "id_recipe": "105",
-      "id_set": "3000"
-    },
-    {
-      "_id": "3182",
-      "id_recipe": "421",
-      "id_set": "3000"
-    },
-    {
-      "_id": "3183",
-      "id_recipe": "30",
-      "id_set": "3000"
-    },
-    {
-      "_id": "3184",
-      "id_recipe": "7",
-      "id_set": "3000"
-    },
-    {
-      "_id": "3185",
-      "id_recipe": "24",
-      "id_set": "3000"
-    },
-    {
-      "_id": "3186",
-      "id_recipe": "104",
-      "id_set": "3000"
-    },
-    {
-      "_id": "3187",
-      "id_recipe": "290",
-      "id_set": "3000"
-    },
-    {
-      "_id": "3188",
-      "id_recipe": "108",
-      "id_set": "3000"
-    },
-    {
-      "_id": "3189",
-      "id_recipe": "331",
-      "id_set": "3000"
-    },
-    {
-      "_id": "3190",
-      "id_recipe": "68",
-      "id_set": "3000"
-    },
-    {
-      "_id": "3191",
-      "id_recipe": "121",
-      "id_set": "3000"
-    },
-    {
-      "_id": "3192",
-      "id_recipe": "3001",
-      "id_set": "3000"
-    },
-    {
-      "_id": "3193",
-      "id_recipe": "3003",
-      "id_set": "3000"
-    },
-    {
-      "_id": "3194",
-      "id_recipe": "3002",
-      "id_set": "3000"
-    },
-    {
-      "_id": "3195",
-      "id_recipe": "3004",
-      "id_set": "3000"
-    },
-    {
-      "_id": "3196",
-      "id_recipe": "3005",
-      "id_set": "3000"
-    },
-    {
-      "_id": "3197",
-      "id_recipe": "72",
-      "id_set": "3000"
-    },
-    {
-      "_id": "3198",
-      "id_recipe": "422",
-      "id_set": "1"
-    },
-    {
-      "_id": "3199",
-      "id_recipe": "423",
-      "id_set": "1"
-    },
-    {
-      "_id": "3200",
-      "id_recipe": "426",
-      "id_set": "1"
-    },
-    {
-      "_id": "3201",
-      "id_recipe": "3006",
-      "id_set": "1"
-    },
-    {
-      "_id": "4000",
-      "id_recipe": "4000",
-      "id_set": "4000"
-    },
-    {
-      "_id": "4002",
-      "id_recipe": "4001",
-      "id_set": "4000"
-    },
-    {
-      "_id": "4003",
-      "id_recipe": "4003",
-      "id_set": "4000"
-    },
-    {
-      "_id": "4004",
-      "id_recipe": "4004",
-      "id_set": "4000"
-    },
-    {
-      "_id": "4005",
-      "id_recipe": "4005",
-      "id_set": "4000"
-    },
-    {
-      "_id": "4006",
-      "id_recipe": "240",
-      "id_set": "4000"
-    },
-    {
-      "_id": "4007",
-      "id_recipe": "244",
-      "id_set": "4000"
-    },
-    {
-      "_id": "4008",
-      "id_recipe": "288",
-      "id_set": "4000"
-    },
-    {
-      "_id": "4009",
-      "id_recipe": "361",
-      "id_set": "4000"
-    },
-    {
-      "_id": "4010",
-      "id_recipe": "362",
-      "id_set": "4000"
-    },
-    {
-      "_id": "4011",
-      "id_recipe": "365",
-      "id_set": "4000"
-    },
-    {
-      "_id": "4012",
-      "id_recipe": "366",
-      "id_set": "4000"
-    },
-    {
-      "_id": "4013",
-      "id_recipe": "368",
-      "id_set": "4000"
-    },
-    {
-      "_id": "4014",
-      "id_recipe": "70",
-      "id_set": "4000"
-    },
-    {
-      "_id": "4015",
-      "id_recipe": "88",
-      "id_set": "4000"
-    },
-    {
-      "_id": "4016",
-      "id_recipe": "4005",
-      "id_set": "3000"
-    },
-    {
-      "_id": "6003",
-      "id_recipe": "5000",
-      "id_set": "5000"
-    },
-    {
-      "_id": "6004",
-      "id_recipe": "5006",
-      "id_set": "5000"
-    },
-    {
-      "_id": "6005",
-      "id_recipe": "5007",
-      "id_set": "5000"
-    },
-    {
-      "_id": "6006",
-      "id_recipe": "5005",
-      "id_set": "5000"
-    },
-    {
-      "_id": "6007",
-      "id_recipe": "5004",
-      "id_set": "5000"
-    },
-    {
-      "_id": "6008",
-      "id_recipe": "5003",
-      "id_set": "5000"
-    },
-    {
-      "_id": "6009",
-      "id_recipe": "5002",
-      "id_set": "5000"
-    },
-    {
-      "_id": "6010",
-      "id_recipe": "5001",
-      "id_set": "5000"
-    },
-    {
-      "_id": "7000",
-      "id_recipe": "137",
-      "id_set": "6000"
-    },
-    {
-      "_id": "7001",
-      "id_recipe": "6000",
-      "id_set": "6000"
-    },
-    {
-      "_id": "7002",
-      "id_recipe": "6001",
-      "id_set": "6000"
-    },
-    {
-      "_id": "7003",
-      "id_recipe": "6002",
-      "id_set": "6000"
-    },
-    {
-      "_id": "7004",
-      "id_recipe": "6003",
-      "id_set": "6000"
-    },
-    {
-      "_id": "7005",
-      "id_recipe": "6004",
-      "id_set": "6000"
-    },
-    {
-      "_id": "7006",
-      "id_recipe": "6005",
-      "id_set": "6000"
-    }
-  ],
-  "sets": [
-    {
-      "_id": "5000",
-      "title": "Bowlen & Heißgetränke"
-    },
-    {
-      "_id": "1001",
-      "title": "Christmas Cocktails"
-    },
-    {
-      "_id": "2",
-      "title": "Empfehlungen der Entwickler"
-    },
-    {
-      "_id": "1",
-      "title": "Exklusiv"
-    },
-    {
-      "_id": "4000",
-      "title": "Halloween"
-    },
-    {
-      "_id": "3000",
-      "title": "Klassiker"
-    },
-    {
-      "_id": "6001",
-      "title": "SchleFaZ"
-    },
-    {
-      "_id": "6000",
-      "title": "St. Patrick's Day"
-    }
-  ],
-  "units": [
-    {
-      "_id": "1",
-      "title": "cl",
-      "factor": 1
-    },
-    {
-      "_id": "2",
-      "title": "BL",
-      "factor": 0
-    },
-    {
-      "_id": "3",
-      "title": "dash(es)",
-      "factor": 0
-    },
-    {
-      "_id": "4",
-      "title": "g",
-      "factor": 0
-    },
-    {
-      "_id": "5",
-      "title": "EL",
-      "factor": 1
-    },
-    {
-      "_id": "6",
-      "title": "drittel",
-      "factor": 0
-    },
-    {
-      "_id": "7",
-      "title": "halbe(r)",
-      "factor": 0
-    },
-    {
-      "_id": "8",
-      "title": "viertel",
-      "factor": 0
-    },
-    {
-      "_id": "9",
-      "title": "fl.oz",
-      "factor": 2
-    },
-    {
-      "_id": "10",
-      "title": "ganze(r)",
-      "factor": 0
-    },
-    {
-      "_id": "11",
-      "title": "Tropfen",
-      "factor": 0
-    },
-    {
-      "_id": "12",
-      "title": "Liter",
-      "factor": 0
-    },
-    {
-      "_id": "13",
-      "title": "Flasche(n)",
-      "factor": 0
-    },
-    {
-      "_id": "14",
-      "title": "oz",
-      "factor": 0
-    },
-    {
-      "_id": "15",
-      "title": "Prise(n)",
-      "factor": 0
     }
   ]
 }
