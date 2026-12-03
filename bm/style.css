@@ -48,14 +48,34 @@ body.theme-dark .detail-meta .tag.ready{background:#244734;color:#a8e3bd}
 .alcohol-bar{width:100%;height:14px;border-radius:8px;background:#d8ddd8;overflow:hidden;box-shadow:inset 0 1px 2px #0001}
 .alcohol-bar-fill{height:100%;width:0;border-radius:8px;background:linear-gradient(90deg,#e8b84a,#dfaa50);transition:width .28s ease}
 .alcohol-strength-label{font-size:12px;font-weight:650;color:var(--muted);line-height:1.2;white-space:nowrap}
-/* Detail: Label rechts neben der Progress-Bar */
-.detail-alcohol-section .alcohol-strength-display.detail-alcohol{flex-direction:row;align-items:center;gap:12px;min-height:auto;max-width:360px}
-.detail-alcohol-section .alcohol-strength-display.detail-alcohol .alcohol-bar{flex:1;min-width:0;height:12px}
-.detail-alcohol-section .alcohol-strength-display.detail-alcohol .alcohol-strength-label{flex:none;font-size:13px;font-weight:700;color:var(--ink)}
+/* Detail: Progress-Bar + Label in einer Zeile, Label in der Spalte von fehlt/✓ */
+.detail-alcohol-section .alcohol-strength-display.detail-alcohol{
+  flex-direction:row;
+  align-items:center;
+  gap:10px;
+  min-height:auto;
+  max-width:none;
+  width:100%;
+}
+.detail-alcohol-section .alcohol-strength-display.detail-alcohol .alcohol-bar{
+  flex:1;
+  min-width:0;
+  height:12px;
+}
+.detail-alcohol-section .alcohol-strength-display.detail-alcohol .alcohol-strength-label{
+  flex:none;
+  font-size:12px;
+  font-weight:400;
+  color:#fff;
+  line-height:1.2;
+  white-space:nowrap;
+  min-width:3.2em;
+  text-align:right;
+}
 body.theme-dark .alcohol-bar{background:#2a352e;box-shadow:inset 0 1px 2px #0004}
 body.theme-dark .alcohol-bar-fill{background:linear-gradient(90deg,#e8b84a,#dfaa50)}
 body.theme-dark .alcohol-strength-label{color:var(--muted)}
-body.theme-dark .detail-alcohol-section .alcohol-strength-label{color:var(--ink)}
+body.theme-dark .detail-alcohol-section .alcohol-strength-label{color:#fff}
 @media(max-width:600px){
   .alcohol-strength-display{min-height:32px}
   .alcohol-bar{height:12px}
@@ -84,3 +104,5 @@ body.theme-dark .tag[data-alcohol-strength="-1"]{
 .detail-meta .detail-rating-line .rating-star{
   font-size: 20px;
 }
+
+
