@@ -61,3 +61,13 @@ body.theme-dark .detail-alcohol-section .alcohol-strength-label{color:var(--ink)
   .alcohol-bar{height:12px}
   .detail-alcohol-section .alcohol-strength-display.detail-alcohol{max-width:100%}
 }
+
+/* Alkoholfrei-Badge hellblau in allen Ansichten */
+.tag[data-alcohol-strength="-1"]{
+  background:#d6eaf8;
+  color:#1a5276;
+}
+body.theme-dark .tag[data-alcohol-strength="-1"]{
+  background:#1a3a4a;
+  color:#7ec8e3;
+}
