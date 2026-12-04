@@ -2472,7 +2472,7 @@
     {
       "_id": "71",
       "title": "B-52",
-      "description": "Zutaten in angeführter Reihenfolge direkt ins Glas geben, oberste Schicht anzünden und schnell mit Strohhalm trinken",
+      "description": "1. Den Kaffeelikör zuerst in ein klares, gerades Glas füllen.\n2. Einen Barlöffel oder den Rücken eines kleinen Löffels knapp über dem Kaffeelikör halten und den Baileys langsam und vorsichtig darüber fließen lassen, damit sich die Schichten nicht vermischen.\n3. Auf dieselbe Weise den hochprozentigen Rum ganz langsam über den Löffelrücken auf den Baileys schichten.\n4. Falls du den Drink anzündest, nutze ein hitzebeständiges Glas, lösche die Flamme vor dem Trinken und trinke ihn zügig mit Strohhalm. Ohne Flambieren schmeckt er kalt genauso gut.",
       "category": "10",
       "rating": 0,
       "basic_taste": "1",
@@ -6794,7 +6794,7 @@
     },
     {
       "_id": "6010",
-      "title": "Margaita Mexicano",
+      "title": "Margarita Mexicano",
       "category": "3",
       "rating": 0,
       "basic_taste": "3",
@@ -6861,7 +6861,7 @@
     {
       "_id": "6016",
       "title": "Munich Mule",
-      "description": "Eiswürfel und Gurken ins Glas drappieren, Limettensaft, Gin und Ginger Beer draufgießen. Umrühren, trinken!\n",
+      "description": "Eiswürfel und Gurken ins Glas drappieren, Limettensaft, Gin und Ginger Ale draufgießen. Umrühren, trinken!",
       "category": "3",
       "rating": 0,
       "basic_taste": "2",
@@ -6971,7 +6971,7 @@
     {
       "_id": "6026",
       "title": "Schmerzbefreiter Schockwellenreiter (SchleFaZ)",
-      "description": "Shaker mit Eiswürfeln und den Zutaten (außer Ginger Beer) befüllen, kräftig shaken, auf Eiswürfel ins Longdrinkglas abseihen und mit Ginger Beer auffüllen. Ja, stimmt. Mixologe: Das hier ist im Grunde eine Variante des Blue Mule, seinerseits eine Variante des Moscow Mule. Allerdings verstärken wir den zombieartigen Blick beim Inhalieren, indem wir Limette durch Zitrone ersetzen",
+      "description": "Shaker mit Eiswürfeln und den Zutaten (außer Ginger Ale) befüllen, kräftig shaken, auf Eiswürfel ins Longdrinkglas abseihen und mit Ginger Ale auffüllen. Ja, stimmt. Mixologe: Das hier ist im Grunde eine Variante des Blue Mule, seinerseits eine Variante des Moscow Mule. Allerdings verstärken wir den zombieartigen Blick beim Inhalieren, indem wir Limette durch Zitrone ersetzen",
       "category": "6",
       "glass": "1",
       "rating": 0,
@@ -7092,7 +7092,7 @@
     {
       "_id": "6037",
       "title": "We're Proud To Sell Your Brainfuck-Ticket To Hell (SchleFaZ)",
-      "description": "Longdrinkglas (0,3l) mit Eiswürfeln und den Zutaten (außer Ginger Beer) befüllen, umrühren und mit Ginger Beer auffüllen.",
+      "description": "Longdrinkglas (0,3l) mit Eiswürfeln und den Zutaten (außer Ginger Ale) befüllen, umrühren und mit Ginger Ale auffüllen.",
       "category": "6",
       "glass": "1",
       "rating": 0,
@@ -7180,7 +7180,7 @@
     {
       "_id": "6045",
       "title": "The Ator-Ture Never Stops (SchleFaZ)",
-      "description": "Shaker mit Eiswürfeln und den Zutaten (ausser Soda) befüllen. Dann kräftig shaken und in ein Longdrinkglas (0,3 l) auf Eiswürfel abseihen.",
+      "description": "Shaker mit Eiswürfeln und den Zutaten (außer Soda) befüllen. Dann kräftig shaken und in ein Longdrinkglas (0,3 l) auf Eiswürfel abseihen. Zum Schluss mit Soda auffüllen",
       "category": "11",
       "glass": "1",
       "rating": 0,
@@ -16316,34 +16316,6 @@
       "unit": "1"
     },
     {
-      "_id": "9079",
-      "id_recipe": "6016",
-      "id_ingredient": "69",
-      "amount": 6,
-      "unit": "1"
-    },
-    {
-      "_id": "9080",
-      "id_recipe": "6016",
-      "id_ingredient": "71",
-      "amount": 12,
-      "unit": "1"
-    },
-    {
-      "_id": "9081",
-      "id_recipe": "6016",
-      "id_ingredient": "6010",
-      "amount": 9,
-      "unit": "10"
-    },
-    {
-      "_id": "9083",
-      "id_recipe": "6016",
-      "id_ingredient": "111",
-      "amount": 2,
-      "unit": "1"
-    },
-    {
       "_id": "9084",
       "id_recipe": "39",
       "id_ingredient": "111",
@@ -18885,34 +18857,6 @@
       "unit": "1"
     },
     {
-      "_id": "9671",
-      "id_recipe": "6026",
-      "id_ingredient": "197",
-      "amount": 6,
-      "unit": "1"
-    },
-    {
-      "_id": "9672",
-      "id_recipe": "6026",
-      "id_ingredient": "27",
-      "amount": 3,
-      "unit": "1"
-    },
-    {
-      "_id": "9673",
-      "id_recipe": "6026",
-      "id_ingredient": "209",
-      "amount": 2,
-      "unit": "1"
-    },
-    {
-      "_id": "9674",
-      "id_recipe": "6026",
-      "id_ingredient": "71",
-      "amount": 12,
-      "unit": "1"
-    },
-    {
       "_id": "9675",
       "id_recipe": "6027",
       "id_ingredient": "165",
@@ -19204,34 +19148,6 @@
       "id_recipe": "6034",
       "id_ingredient": "27",
       "amount": 1,
-      "unit": "1"
-    },
-    {
-      "_id": "9730",
-      "id_recipe": "6037",
-      "id_ingredient": "208",
-      "amount": 6,
-      "unit": "1"
-    },
-    {
-      "_id": "9731",
-      "id_recipe": "6037",
-      "id_ingredient": "194",
-      "amount": 4,
-      "unit": "1"
-    },
-    {
-      "_id": "9732",
-      "id_recipe": "6037",
-      "id_ingredient": "78",
-      "amount": 3,
-      "unit": "1"
-    },
-    {
-      "_id": "9733",
-      "id_recipe": "6037",
-      "id_ingredient": "71",
-      "amount": 10,
       "unit": "1"
     },
     {
@@ -20124,41 +20040,6 @@
       "unit": "1"
     },
     {
-      "_id": "9897",
-      "id_recipe": "6045",
-      "id_ingredient": "2",
-      "amount": 3,
-      "unit": "1"
-    },
-    {
-      "_id": "9898",
-      "id_recipe": "6045",
-      "id_ingredient": "194",
-      "amount": 3,
-      "unit": "1"
-    },
-    {
-      "_id": "9899",
-      "id_recipe": "6045",
-      "id_ingredient": "212",
-      "amount": 2,
-      "unit": "1"
-    },
-    {
-      "_id": "9900",
-      "id_recipe": "6045",
-      "id_ingredient": "209",
-      "amount": 2,
-      "unit": "1"
-    },
-    {
-      "_id": "9901",
-      "id_recipe": "6045",
-      "id_ingredient": "174",
-      "amount": 12,
-      "unit": "1"
-    },
-    {
       "_id": "9902",
       "id_recipe": "6023",
       "id_ingredient": "174",
@@ -20297,27 +20178,6 @@
       "id_ingredient": "136",
       "amount": 2,
       "unit": "1"
-    },
-    {
-      "_id": "9935",
-      "id_recipe": "71",
-      "id_ingredient": "88",
-      "amount": 1,
-      "unit": "1"
-    },
-    {
-      "_id": "9936",
-      "id_recipe": "71",
-      "id_ingredient": "85",
-      "amount": 1,
-      "unit": "1"
-    },
-    {
-      "_id": "9937",
-      "id_recipe": "71",
-      "id_ingredient": "160",
-      "amount": 1,
-      "unit": "2"
     },
     {
       "_id": "9938",
@@ -21227,34 +21087,6 @@
       "id_recipe": "139",
       "id_ingredient": "174",
       "amount": 10,
-      "unit": "1"
-    },
-    {
-      "_id": "10087",
-      "id_recipe": "6010",
-      "id_ingredient": "181",
-      "amount": 5,
-      "unit": "1"
-    },
-    {
-      "_id": "10088",
-      "id_recipe": "6010",
-      "id_ingredient": "184",
-      "amount": 2,
-      "unit": "1"
-    },
-    {
-      "_id": "10089",
-      "id_recipe": "6010",
-      "id_ingredient": "111",
-      "amount": 2,
-      "unit": "1"
-    },
-    {
-      "_id": "10090",
-      "id_recipe": "6010",
-      "id_ingredient": "6006",
-      "amount": 1,
       "unit": "1"
     },
     {
@@ -25182,6 +25014,174 @@
       "id_recipe": "6006",
       "id_ingredient": "184",
       "amount": 2,
+      "unit": "1"
+    },
+    {
+      "_id": "10704",
+      "id_recipe": "6045",
+      "id_ingredient": "2",
+      "amount": 3,
+      "unit": "1"
+    },
+    {
+      "_id": "10705",
+      "id_recipe": "6045",
+      "id_ingredient": "194",
+      "amount": 3,
+      "unit": "1"
+    },
+    {
+      "_id": "10706",
+      "id_recipe": "6045",
+      "id_ingredient": "212",
+      "amount": 2,
+      "unit": "1"
+    },
+    {
+      "_id": "10707",
+      "id_recipe": "6045",
+      "id_ingredient": "209",
+      "amount": 2,
+      "unit": "1"
+    },
+    {
+      "_id": "10708",
+      "id_recipe": "6045",
+      "id_ingredient": "174",
+      "amount": 12,
+      "unit": "1"
+    },
+    {
+      "_id": "10709",
+      "id_recipe": "71",
+      "id_ingredient": "88",
+      "amount": 1,
+      "unit": "1"
+    },
+    {
+      "_id": "10710",
+      "id_recipe": "71",
+      "id_ingredient": "85",
+      "amount": 1,
+      "unit": "1"
+    },
+    {
+      "_id": "10711",
+      "id_recipe": "71",
+      "id_ingredient": "160",
+      "amount": 1,
+      "unit": "2"
+    },
+    {
+      "_id": "10712",
+      "id_recipe": "6010",
+      "id_ingredient": "181",
+      "amount": 5,
+      "unit": "1"
+    },
+    {
+      "_id": "10713",
+      "id_recipe": "6010",
+      "id_ingredient": "184",
+      "amount": 2,
+      "unit": "1"
+    },
+    {
+      "_id": "10714",
+      "id_recipe": "6010",
+      "id_ingredient": "111",
+      "amount": 2,
+      "unit": "1"
+    },
+    {
+      "_id": "10715",
+      "id_recipe": "6010",
+      "id_ingredient": "6006",
+      "amount": 1,
+      "unit": "1"
+    },
+    {
+      "_id": "10716",
+      "id_recipe": "6016",
+      "id_ingredient": "69",
+      "amount": 6,
+      "unit": "1"
+    },
+    {
+      "_id": "10717",
+      "id_recipe": "6016",
+      "id_ingredient": "71",
+      "amount": 12,
+      "unit": "1"
+    },
+    {
+      "_id": "10718",
+      "id_recipe": "6016",
+      "id_ingredient": "6010",
+      "amount": 9,
+      "unit": "10"
+    },
+    {
+      "_id": "10719",
+      "id_recipe": "6016",
+      "id_ingredient": "111",
+      "amount": 2,
+      "unit": "1"
+    },
+    {
+      "_id": "10720",
+      "id_recipe": "6026",
+      "id_ingredient": "197",
+      "amount": 6,
+      "unit": "1"
+    },
+    {
+      "_id": "10721",
+      "id_recipe": "6026",
+      "id_ingredient": "27",
+      "amount": 3,
+      "unit": "1"
+    },
+    {
+      "_id": "10722",
+      "id_recipe": "6026",
+      "id_ingredient": "209",
+      "amount": 2,
+      "unit": "1"
+    },
+    {
+      "_id": "10723",
+      "id_recipe": "6026",
+      "id_ingredient": "71",
+      "amount": 12,
+      "unit": "1"
+    },
+    {
+      "_id": "10724",
+      "id_recipe": "6037",
+      "id_ingredient": "208",
+      "amount": 6,
+      "unit": "1"
+    },
+    {
+      "_id": "10725",
+      "id_recipe": "6037",
+      "id_ingredient": "194",
+      "amount": 4,
+      "unit": "1"
+    },
+    {
+      "_id": "10726",
+      "id_recipe": "6037",
+      "id_ingredient": "78",
+      "amount": 3,
+      "unit": "1"
+    },
+    {
+      "_id": "10727",
+      "id_recipe": "6037",
+      "id_ingredient": "71",
+      "amount": 10,
       "unit": "1"
     }
   ]
